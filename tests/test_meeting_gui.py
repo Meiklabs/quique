@@ -354,7 +354,7 @@ class MeetingGuiTests(unittest.TestCase):
             meeting_gui._configure_windows_app_identity()
 
         load_library.assert_called_once_with("shell32")
-        set_app_id.assert_called_once_with("MeikLabs.Transcriptor")
+        set_app_id.assert_called_once_with("MeikLabs.Quique")
 
     def test_windows_identity_failure_is_explicit(self):
         with (

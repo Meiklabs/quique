@@ -272,7 +272,7 @@ class FasterWhisperTranscriber:
     ) -> tuple[WhisperModel, list[Any], Any]:
         merged: list[dict[str, Any]] = []
         info: Any = None
-        with tempfile.TemporaryDirectory(prefix="transcriptor-chunks-") as temporary_dir:
+        with tempfile.TemporaryDirectory(prefix="quique-chunks-") as temporary_dir:
             for start, end in _chunk_ranges(duration, CHUNK_MAX_SECONDS):
                 chunk_path = Path(temporary_dir) / f"chunk_{int(start):07d}.wav"
                 _extract_wav_chunk(audio_path, chunk_path, start, end)

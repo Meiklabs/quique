@@ -46,7 +46,7 @@ def extract_audio_from_video(video_path, output_audio_path=None):
     """
     if output_audio_path is None:
         # Create a temporary audio file
-        fd, output_audio_path = tempfile.mkstemp(suffix=".wav", prefix="transcriptor_audio_")
+        fd, output_audio_path = tempfile.mkstemp(suffix=".wav", prefix="quique_audio_")
         os.close(fd)
     
     print(f"Extracting audio from video: {video_path}")
@@ -180,19 +180,19 @@ Supported Formats:
 
 Examples:
   # Transcribe video file
-  python transcriptor.py video.mp4
+  python transcribe.py video.mp4
   
   # Transcribe iPhone video
-  python transcriptor.py iphone_video.mov
+  python transcribe.py iphone_video.mov
   
   # Use a larger model for better accuracy
-  python transcriptor.py media.mp4 --model medium
+  python transcribe.py media.mp4 --model medium
   
   # Save as SRT subtitle file
-  python transcriptor.py media.mp4 --format srt
+  python transcribe.py media.mp4 --format srt
   
   # Specify output directory
-  python transcriptor.py media.mp4 --output ./transcriptions
+  python transcribe.py media.mp4 --output ./transcriptions
 
 Model sizes (from fastest/least accurate to slowest/most accurate):
   tiny, base, small, medium, large

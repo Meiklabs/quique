@@ -37,7 +37,7 @@ import {
 } from '../shared/protocol'
 
 /** Keep the taskbar entry grouped with the Tkinter app that came before. */
-const APP_ID = 'MeikLabs.Transcriptor'
+const APP_ID = 'MeikLabs.Quique'
 
 const COMPACT_WIDTH = 320
 const COMPACT_HEIGHT = 116

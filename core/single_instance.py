@@ -14,7 +14,7 @@ import os
 
 logger = logging.getLogger(__name__)
 
-MUTEX_NAME = "MeikLabs.Transcriptor.MeetingAssistant"
+MUTEX_NAME = "MeikLabs.Quique.MeetingAssistant"
 ERROR_ALREADY_EXISTS = 183
 
 # The mutex lives as long as its handle; keeping the handles referenced keeps the

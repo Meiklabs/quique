@@ -36,8 +36,8 @@ class LoggingSetupTests(unittest.TestCase):
     def test_writes_messages_to_a_rotating_file(self):
         log_path = configure_logging()
 
-        self.assertEqual(log_path, Path(self.temporary_dir.name) / "transcriptor.log")
-        logging.getLogger("transcriptor.test").warning("meeting audio stopped arriving")
+        self.assertEqual(log_path, Path(self.temporary_dir.name) / "quique.log")
+        logging.getLogger("quique.test").warning("meeting audio stopped arriving")
         for handler in logging.getLogger().handlers:
             handler.flush()
 
@@ -68,7 +68,7 @@ class LoggingSetupTests(unittest.TestCase):
 
     def test_a_missing_log_folder_is_recreated_on_the_next_record(self):
         log_path = configure_logging()
-        logging.getLogger("transcriptor.test").warning("first")
+        logging.getLogger("quique.test").warning("first")
         for handler in logging.getLogger().handlers:
             handler.flush()
 
@@ -76,7 +76,7 @@ class LoggingSetupTests(unittest.TestCase):
             handler.close()
         shutil.rmtree(Path(self.temporary_dir.name), ignore_errors=True)
 
-        logging.getLogger("transcriptor.test").warning("after the folder vanished")
+        logging.getLogger("quique.test").warning("after the folder vanished")
         for handler in logging.getLogger().handlers:
             handler.flush()
 

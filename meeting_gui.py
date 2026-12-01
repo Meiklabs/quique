@@ -70,7 +70,7 @@ from core.transcriber import FasterWhisperTranscriber, TranscriptionConfig
 
 logger = logging.getLogger(__name__)
 
-WINDOWS_APP_ID = "MeikLabs.Transcriptor"
+WINDOWS_APP_ID = "MeikLabs.Quique"
 
 
 def _configure_windows_app_identity() -> None:

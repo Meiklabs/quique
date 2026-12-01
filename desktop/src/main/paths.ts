@@ -54,7 +54,7 @@ export function ensureUserPaths(): void {
 
 /** The engine's rotating log, next to the app in development. */
 export function engineLogPath(): string {
-  return resolve(projectRoot(), 'logs', 'transcriptor.log')
+  return resolve(projectRoot(), 'logs', 'quique.log')
 }
 
 /**

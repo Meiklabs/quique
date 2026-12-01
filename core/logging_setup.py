@@ -16,7 +16,7 @@ from logging.handlers import RotatingFileHandler
 from pathlib import Path
 from typing import Any
 
-LOG_FILE_NAME = "transcriptor.log"
+LOG_FILE_NAME = "quique.log"
 LOG_FORMAT = "%(asctime)s %(levelname)s %(name)s: %(message)s"
 MAX_LOG_BYTES = 2_000_000
 LOG_BACKUP_COUNT = 3
@@ -39,8 +39,8 @@ def log_directory() -> Path:
         return project_logs
     local_appdata = os.getenv("LOCALAPPDATA")
     if local_appdata:
-        return Path(local_appdata) / "MeikLabs" / "Transcriptor" / "logs"
-    return Path.home() / ".meiklabs" / "transcriptor" / "logs"
+        return Path(local_appdata) / "MeikLabs" / "Quique" / "logs"
+    return Path.home() / ".meiklabs" / "quique" / "logs"
 
 
 class _ResilientRotatingFileHandler(RotatingFileHandler):
@@ -100,13 +100,13 @@ def _install_exception_hooks() -> None:
     """Log uncaught errors from the main thread and from worker threads."""
 
     def log_uncaught(exc_type, exc_value, exc_traceback) -> None:
-        logging.getLogger("transcriptor").critical(
+        logging.getLogger("quique").critical(
             "Uncaught exception", exc_info=(exc_type, exc_value, exc_traceback)
         )
 
     def log_uncaught_thread(args) -> None:
         thread_name = args.thread.name if args.thread is not None else "?"
-        logging.getLogger("transcriptor").critical(
+        logging.getLogger("quique").critical(
             "Uncaught exception in thread %s",
             thread_name,
             exc_info=(args.exc_type, args.exc_value, args.exc_traceback),
