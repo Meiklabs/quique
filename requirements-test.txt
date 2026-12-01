@@ -1,0 +1,9 @@
+# Minimal dependency set needed to import the app and run the test suite.
+# The full stack (torch, whisperx, ...) lives in requirements.txt.
+numpy
+scipy
+soundfile
+sounddevice
+python-dotenv
+requests
+faster-whisper

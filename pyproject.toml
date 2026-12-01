@@ -1,0 +1,37 @@
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = [
+    ".venv",
+    "venv",
+    "__pycache__",
+    "outputs",
+]
+
+[tool.ruff.lint]
+# Bug-focused rules only: undefined names, broken f-strings, likely mistakes.
+# Formatting and import order are left out so the diff stays reviewable.
+select = ["F", "E9", "B"]
+ignore = [
+    "B017",  # assertRaises(Exception) is used deliberately in the legacy tests
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = [
+    "B023",  # closures over loop variables are intentional in the mocked workers
+]
+
+[tool.mypy]
+python_version = "3.10"
+files = ["core", "main.py", "meeting_gui.py", "meik_daemon.py"]
+ignore_missing_imports = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+warn_unreachable = true
+exclude = "(?x)(^|/)(\\.venv|venv|outputs|AEX_[^/]+)/"
+
+[[tool.mypy.overrides]]
+# The provider clients read vendor SDK unions with getattr()-based narrowing,
+# which mypy cannot follow. Typing that file properly is tracked separately.
+module = ["core.summarizer"]
+ignore_errors = true

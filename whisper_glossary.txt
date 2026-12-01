@@ -1,0 +1,14 @@
+# Edita esta lista para ir agregando términos técnicos nuevos.
+# La app carga esta lista y la usa como prompt para Whisper.
+# OpenRouter recibe estos términos al generar resúmenes y análisis.
+# Puedes también sobreescribirla temporalmente con WHISPER_GLOSSARY en .env.
+# Formato opcional: Nombre correcto | variante incorrecta, otra variante
+# Whisper recibe solo el nombre correcto; OpenRouter normaliza las variantes.
+
+Quique | Kike, Quike
+Meik Labs | Meyk Labs, Mike Labs
+OpenRouter | Open Router
+Supabase | Supa base
+Whisper | Wisper
+OKR
+KPI

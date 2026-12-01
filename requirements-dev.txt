@@ -1,0 +1,4 @@
+# Development tooling: lint, type checking, and the test-only dependencies.
+-r requirements-test.txt
+ruff>=0.6
+mypy>=1.11

@@ -1,0 +1,185 @@
+/* Base layer: page shell, scrollbars and the shared focus ring. */
+
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  letter-spacing: -0.012em;
+  -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+/* Thin overlay scrollbars that only show themselves while in use. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+*:hover,
+*:focus-visible,
+[data-scrolling] {
+  scrollbar-color: color-mix(in srgb, var(--muted) 25%, transparent) transparent;
+}
+
+@media (prefers-contrast: more), (forced-colors: active) {
+  * {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+}
+
+.drag {
+  -webkit-app-region: drag;
+}
+
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* The window controls overlay sits over the app's own bar. */
+.titlebar {
+  height: var(--titlebar-height);
+}
+
+/* <dialog> brings its own focus trap and Escape handling. */
+dialog.app-dialog {
+  /* Tailwind's preflight zeroes the margin that centers a modal dialog. */
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--float);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  max-width: min(560px, calc(100vw - 48px));
+  max-height: calc(100vh - 80px);
+}
+
+dialog.app-dialog::backdrop {
+  background: var(--scrim);
+  backdrop-filter: blur(1px);
+}
+
+dialog.app-dialog[open] {
+  animation: dialog-in var(--dur-surface) var(--ease-out);
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.app-dialog[open] {
+    animation: none;
+  }
+  * {
+    transition-duration: 1ms !important;
+  }
+}
+
+/* Toasts slide in from the bottom right without moving the page. */
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.toast-enter {
+  animation: toast-in var(--dur-base) var(--ease-out);
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--control) 25%, var(--control-hover) 50%, var(--control) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-sweep 1.4s ease-in-out infinite;
+}
+
+@keyframes skeleton-sweep {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}
+
+/*
+ * A step with nothing to measure: the bar slides instead of pretending to fill.
+ * A full bar at low opacity reads as "finished" or "stuck", which is exactly what
+ * a waiting user must not conclude.
+ */
+.progress-indeterminate {
+  width: 40%;
+  animation: progress-slide 1.4s var(--ease-out) infinite;
+}
+
+@keyframes progress-slide {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(260%);
+  }
+}
+
+.spinner {
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 1.5px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 9999px;
+  animation: spinner-turn 0.8s linear infinite;
+}
+
+@keyframes spinner-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Neither a full bar nor a spin: the elapsed time says it is working. */
+  .progress-indeterminate {
+    animation: none;
+    width: 100%;
+    opacity: 0.35;
+  }
+
+  .spinner {
+    animation: none;
+    border-right-color: currentColor;
+  }
+}
+

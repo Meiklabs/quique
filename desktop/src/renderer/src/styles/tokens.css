@@ -1,0 +1,104 @@
+/*
+ * Design tokens.
+ *
+ * Every colour is declared once with `light-dark()`, so the light and the dark
+ * palette cannot drift apart and a `prefers-color-scheme` switch needs no
+ * duplicated block. Setting `data-theme="light"` or `"dark"` on <html> forces
+ * one of them, which is what the component page does.
+ *
+ * The brand brown is the one in quique-logo.svg. It reaches 10.01:1 on white but
+ * only 1.72:1 on #1B1B1D, so the dark theme uses #C4956F instead (see
+ * test/tokens.test.ts, which fails if these pairs regress).
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* Surfaces */
+  --bg: light-dark(#ffffff, #1b1b1d);
+  --chrome: light-dark(#f3f3f3, #242425);
+  --card: light-dark(#f6f6f6, #202021);
+  --float: light-dark(#ffffff, #29292b);
+  --control: light-dark(#ececee, #333335);
+  --control-hover: light-dark(#e4e4e7, #3b3b3e);
+  --control-pressed: light-dark(#dcdce1, #434347);
+
+  /* Text */
+  --ink: light-dark(#29292c, #e7e6eb);
+  --heading: light-dark(#29292c, #e7e6eb);
+  --written: light-dark(#54545a, #c6c3cc);
+  --muted: light-dark(#606066, #a7a4ad);
+  --line: light-dark(#e6e6e8, #343436);
+
+  /* Brand */
+  --accent: light-dark(#6f3000, #c4956f);
+  --accent-soft: light-dark(#f1eae6, #2e231c);
+  --primary: light-dark(#6f3000, #c4956f);
+  --primary-ink: light-dark(#ffffff, #1b1b1d);
+  --primary-hover: light-dark(#662c00, #d2a581);
+
+  /* Destructive */
+  --danger: light-dark(#b63c4d, #f098a5);
+  --danger-ink: light-dark(#ffffff, #32121b);
+  --danger-soft: light-dark(#f4e5e8, #59343c);
+
+  /* Warning: distinct from the brand brown so "check this" never reads as "all good". */
+  --warn: light-dark(#8a5a00, #e0b878);
+  --warn-soft: light-dark(#fdf3e3, #3a2c14);
+
+  /* Effects */
+  --scrim: light-dark(#16161938, #00000066);
+  --shadow: light-dark(0 16px 44px #17171a1a, 0 18px 48px #00000040), 0 2px 6px #17171a0d;
+  --shadow-soft: light-dark(0 1px 2px #17171a08, 0 1px 2px #00000014);
+
+  /* Motion */
+  --dur-micro: 120ms;
+  --dur-base: 180ms;
+  --dur-surface: 240ms;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  /* Metrics */
+  --button-height: 30px;
+  --sidebar-width: 240px;
+  --titlebar-height: 52px;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --color-bg: var(--bg);
+  --color-chrome: var(--chrome);
+  --color-card: var(--card);
+  --color-float: var(--float);
+  --color-control: var(--control);
+  --color-control-hover: var(--control-hover);
+  --color-control-pressed: var(--control-pressed);
+
+  --color-ink: var(--ink);
+  --color-heading: var(--heading);
+  --color-written: var(--written);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-primary: var(--primary);
+  --color-primary-ink: var(--primary-ink);
+  --color-primary-hover: var(--primary-hover);
+
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-ink: var(--danger-ink);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-scrim: var(--scrim);
+}

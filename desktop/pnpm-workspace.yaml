@@ -1,0 +1,6 @@
+# pnpm 10 no ejecuta los scripts de instalación de estas dependencias salvo que
+# se declaren aquí: electron descarga su binario y esbuild/oxide sus nativos.
+onlyBuiltDependencies:
+  - electron
+  - esbuild
+  - '@tailwindcss/oxide'

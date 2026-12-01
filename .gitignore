@@ -1,0 +1,75 @@
+# Ignore virtual environment
+venv/
+env/
+ENV/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Audio files (optional - remove if you want to track audio files)
+*.mp3
+*.wav
+*.m4a
+*.flac
+*.ogg
+*.aac
+
+# Transcription output files (optional - remove if you want to track outputs)
+outputs/
+*_transcription.txt
+*_transcription.srt
+*_transcription.vtt
+*_transcription.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Local secrets
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local run logs
+*.log
+
+
+# Desktop app (Electron)
+desktop/node_modules/
+desktop/out/
+desktop/dist/
+desktop/test-results/
+desktop/playwright-report/
+# The packaging rules above ignore any build/ folder; the icon set lives in
+# desktop/build and is committed on purpose.
+!desktop/build/
+!desktop/build/**
+# ...and they ignore any lib/ folder too. The renderer's own helpers live there.
+!desktop/src/renderer/src/lib/
+!desktop/src/renderer/src/lib/**

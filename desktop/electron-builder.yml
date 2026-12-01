@@ -1,0 +1,90 @@
+appId: com.meiklabs.transcriptor
+productName: Quique
+copyright: © 2026 Meik Labs
+
+directories:
+  output: dist
+  buildResources: build
+
+# Everything the window needs is inside `out/`; the Python engine ships as
+# resources, outside the asar, because it is spawned as a separate process.
+files:
+  - out/**
+  - package.json
+  - build/icon.ico
+  - '!**/*.map'
+
+extraResources:
+  - from: ../core
+    to: core
+    filter:
+      - '**/*.py'
+      # A stray __pycache__ from the local run is not part of the distribution.
+      - '!**/__pycache__/**'
+      - '!**/*.pyc'
+  - from: ../meik_daemon.py
+    to: meik_daemon.py
+  - from: ../whisper_glossary.txt
+    to: whisper_glossary.txt
+  - from: ../requirements.txt
+    to: requirements.txt
+  - from: ../.env.example
+    to: .env.example
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.ico
+  # No certificate in this project: electron-builder applies the icon and the
+  # version metadata to the executable and skips signing on its own.
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Quique
+  uninstallDisplayName: Quique — asistente de reuniones
+  artifactName: Quique-${version}-setup.${ext}
+
+mac:
+  category: public.app-category.productivity
+  icon: build/icon.png
+  # Both architectures, because an Apple Silicon Mac cannot run an x64 build
+  # without Rosetta and an Intel one cannot run arm64 at all.
+  target:
+    - target: dmg
+      arch:
+        - arm64
+        - x64
+    - target: zip
+      arch:
+        - arm64
+        - x64
+  darkModeSupport: true
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.plist
+  # Unsigned local build: no Apple Developer identity in this project, so
+  # electron-builder would otherwise fail looking for one.
+  identity: null
+  extendInfo:
+    NSMicrophoneUsageDescription: >-
+      Quique necesita el micrófono para grabar tu voz durante la reunión.
+    NSAudioCaptureUsageDescription: >-
+      Quique necesita capturar el audio del sistema para oír al resto de la reunión.
+    LSApplicationCategoryType: public.app-category.productivity
+
+dmg:
+  artifactName: Quique-${version}-${arch}.${ext}
+  contents:
+    - x: 130
+      y: 220
+    - x: 410
+      y: 220
+      type: link
+      path: /Applications

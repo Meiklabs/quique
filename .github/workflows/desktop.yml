@@ -1,0 +1,131 @@
+name: Desktop
+
+# The window and the engine are one product but two toolchains: this workflow
+# covers the TypeScript side. The Python suite stays in ci.yml.
+on:
+  push:
+    branches: [main, master, quique]
+    paths:
+      - "desktop/**"
+      - "core/**"
+      - "meik_daemon.py"
+      - ".github/workflows/desktop.yml"
+  pull_request:
+    paths:
+      - "desktop/**"
+      - "core/**"
+      - "meik_daemon.py"
+      - ".github/workflows/desktop.yml"
+  # e2e needs a display and a venv with torch, so it runs on demand.
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+          cache-dependency-path: desktop/pnpm-lock.yaml
+
+      - name: Install
+        run: pnpm --dir desktop install --frozen-lockfile
+
+      - name: Brand assets match quique-logo.svg
+        run: pnpm --dir desktop icons:check
+
+      - name: Type check
+        run: pnpm --dir desktop typecheck
+
+      - name: Unit tests
+        run: pnpm --dir desktop test
+
+      - name: Build
+        run: pnpm --dir desktop build
+
+  e2e:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+          cache-dependency-path: desktop/pnpm-lock.yaml
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install the desktop toolchain
+        run: pnpm --dir desktop install --frozen-lockfile
+
+      - name: Create the engine environment
+        run: |
+          python -m venv .venv
+          .venv\Scripts\python.exe -m pip install --upgrade pip
+          .venv\Scripts\python.exe -m pip install -r requirements-test.txt
+
+      - name: End-to-end
+        run: pnpm --dir desktop e2e
+        env:
+          MEIK_PYTHON: ${{ github.workspace }}\.venv\Scripts\python.exe
+
+  # Nothing is signed: the Windows installer triggers SmartScreen once and the
+  # macOS app needs a right click → Open (or `xattr -dr com.apple.quarantine`).
+  package:
+    if: github.event_name == 'workflow_dispatch'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            script: dist:win
+            artifact: quique-windows
+            path: desktop/dist/*.exe
+          - os: macos-latest
+            script: dist:mac
+            artifact: quique-macos
+            path: |
+              desktop/dist/*.dmg
+              desktop/dist/*.zip
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+          cache-dependency-path: desktop/pnpm-lock.yaml
+
+      - name: Install
+        run: pnpm --dir desktop install --frozen-lockfile
+
+      # Both macOS architectures build from one runner: Electron ships a
+      # prebuilt binary for each and the app has no native modules of its own.
+      - name: Package
+        run: pnpm --dir desktop ${{ matrix.script }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: ${{ matrix.path }}
+          if-no-files-found: error
